@@ -2,6 +2,7 @@
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
+import csv
 
 URL = "https://realpython.github.io/fake-jobs/"
 
@@ -55,3 +56,15 @@ for job in job_list:
     print(job)
 
 print(f"\nTotal des offres extraites : {len(job_list)}")
+
+# Enregistrer les offres dans un fichier CSV
+with open("jobs.csv", "w", newline="", encoding="utf-8") as file:
+
+    fieldnames = ["title", "company", "location", "url"]
+
+    writer = csv.DictWriter(file, fieldnames=fieldnames)
+
+    writer.writeheader()
+    writer.writerows(job_list)
+
+print("\nLes offres ont été enregistrées dans jobs.csv !")
