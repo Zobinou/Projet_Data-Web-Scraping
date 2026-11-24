@@ -6,8 +6,9 @@ URL = "https://realpython.github.io/fake-jobs/"
 
 response = requests.get(URL)
 response.raise_for_status()
-html_content = response.text
-soup = BeautifulSoup(html_content, "html.parser")
 
-print("Page récupérée avec succès !")
-print("Titre de la page :", soup.title.get_text(strip=True))
+soup = BeautifulSoup(response.text, "html.parser")
+
+jobs = soup.find_all("div", class_="card-content")
+
+print("Nombre d'annonces trouvées :", len(jobs))
