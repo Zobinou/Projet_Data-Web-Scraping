@@ -18,7 +18,6 @@ soup = BeautifulSoup(response.text, "html.parser")
 
 jobs = soup.find_all("div", class_="card-content")
 
-
 job_list = []
 for job in jobs:
 
