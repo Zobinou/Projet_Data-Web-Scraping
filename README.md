@@ -51,3 +51,7 @@ The results will be saved in `jobs.csv`.
 ## Author
 
 GitHub: [Zobinou](https://github.com/Zobinou)
+
+## Roadmap Project
+
+https://roadmap.sh/projects/job-listings-scraper
